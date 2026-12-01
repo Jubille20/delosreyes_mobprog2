@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:delosreyes_mobprog/constants.dart';
 import 'package:delosreyes_mobprog/screens/newsfeed_screen.dart';
-import 'package:delosreyes_mobprog/screens/notifacation_screen.dart';
+import 'package:delosreyes_mobprog/screens/notification_screen.dart';
 import 'package:delosreyes_mobprog/screens/profile_screen.dart';
 import 'package:delosreyes_mobprog/widgets/custom_text.dart';
 
@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ? 'WADADADENG'
               : _selectedIndex == 1
               ? 'NOTIFICATION'
-              : 'PROFILE',
+              : 'Andrea',
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
           fontFamily: 'Klavika',

@@ -13,6 +13,7 @@ class NewsfeedCard extends StatelessWidget {
   final int? numOfLikes;
   final bool? hasImage;
   final String? imageAssetPath;
+  final String? imageNetworkUrl;
 
   const NewsfeedCard({
     super.key,
@@ -22,6 +23,7 @@ class NewsfeedCard extends StatelessWidget {
     this.numOfLikes,
     this.hasImage,
     this.imageAssetPath,
+    this.imageNetworkUrl,
   });
 
   @override
@@ -92,7 +94,8 @@ class NewsfeedCard extends StatelessWidget {
             // ENHANCEMENT 1: image area is now a widget
             if (hasImage == true)
               PostImage(
-                assetPath: imageAssetPath ?? 'assets/images/shrek.jpeg',
+                assetPath: imageAssetPath,
+                networkUrl: imageNetworkUrl,
               ),
             // Number of likes only (reactions disregarded)
             if (numOfLikes != null)

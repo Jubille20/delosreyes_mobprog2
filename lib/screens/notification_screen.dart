@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:delosreyes_mobprog/widgets/notification_widget.dart';
+import 'package:delosreyes_mobprog/widgets/custom_info.dart';
 
 class MyWidget extends StatelessWidget {
   const MyWidget({super.key});
