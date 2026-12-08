@@ -3,8 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
 import '../widgets/custom_text.dart';
+import '../widgets/post_image.dart';
 
-class DetailScreen extends StatelessWidget {
+class DetailScreen extends StatefulWidget {
   const DetailScreen({
     super.key,
     required this.userName,
@@ -13,6 +14,8 @@ class DetailScreen extends StatelessWidget {
     required this.numOfLikes,
     required this.imageUrl,
     required this.profileImageUrl,
+    this.assetPath,
+    this.networkUrl,
   });
 
   final String userName;
@@ -21,21 +24,32 @@ class DetailScreen extends StatelessWidget {
   final int numOfLikes;
   final String imageUrl;
   final String profileImageUrl;
+  final String? assetPath;
+  final String? networkUrl;
+
+  @override
+  State<DetailScreen> createState() => _DetailScreenState();
+}
+
+class _DetailScreenState extends State<DetailScreen> {
+  late int numOfLikes;
+
+  @override
+  void initState() {
+    super.initState();
+    numOfLikes = widget.numOfLikes;
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(centerTitle: true, title: Text(userName)),
+      appBar: AppBar(centerTitle: true, title: Text(widget.userName)),
       body: Container(
         color: Colors.white,
         height: ScreenUtil().screenHeight,
         child: SingleChildScrollView(
           child: Column(
             children: [
-              (imageUrl.isEmpty)
-                  ? SizedBox(height: ScreenUtil().setHeight(0))
-                  : Image.network(imageUrl),
-              SizedBox(height: ScreenUtil().setHeight(20)),
               Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: ScreenUtil().setWidth(20),
@@ -43,18 +57,20 @@ class DetailScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    (profileImageUrl.isEmpty)
+                    (widget.profileImageUrl.isEmpty)
                         ? const Icon(Icons.person)
                         : CircleAvatar(
                             radius: ScreenUtil().setWidth(20),
-                            backgroundImage: NetworkImage(profileImageUrl),
+                            backgroundImage: NetworkImage(
+                              widget.profileImageUrl,
+                            ),
                           ), // CircleAvatar
                     SizedBox(width: ScreenUtil().setWidth(10)),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CustomText(
-                          text: userName,
+                          text: widget.userName,
                           fontSize: ScreenUtil().setSp(15),
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -64,7 +80,7 @@ class DetailScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             CustomText(
-                              text: 'userName',
+                              text: widget.date,
                               fontSize: ScreenUtil().setSp(15),
                               color: Colors.grey,
                             ), // CustomText
@@ -84,6 +100,29 @@ class DetailScreen extends StatelessWidget {
                 ), // Row
               ), // Container
               SizedBox(height: ScreenUtil().setHeight(15)),
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: ScreenUtil().setWidth(20),
+                ),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: CustomText(
+                    text: widget.postContent,
+                    fontSize: ScreenUtil().setSp(15),
+                    color: Colors.black,
+                  ),
+                ),
+              ),
+              SizedBox(height: ScreenUtil().setHeight(10)),
+              if (widget.assetPath?.isNotEmpty == true ||
+                  widget.networkUrl?.isNotEmpty == true ||
+                  widget.imageUrl.isNotEmpty)
+                PostImage(
+                  assetPath: widget.assetPath,
+                  networkUrl: widget.networkUrl?.isNotEmpty == true
+                      ? widget.networkUrl
+                      : widget.imageUrl,
+                ),
               Divider(),
               Container(
                 padding: EdgeInsets.symmetric(
@@ -93,7 +132,11 @@ class DetailScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     TextButton.icon(
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          numOfLikes++;
+                        });
+                      },
                       icon: Icon(
                         Icons.thumb_up_alt_outlined,
                         color: fbDarkPrimary,

@@ -11,7 +11,7 @@ class CustomInfo extends StatelessWidget {
     required this.name,
     required this.post,
     required this.description,
-    this.avatarImage,
+    this.avatarImage = 'assets/images/piyona.jpeg',
 
     this.icon = const Icon(Icons.person),
     this.date = '',
@@ -37,30 +37,29 @@ class CustomInfo extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: InkWell(
         onTap: () {
-          (atProfiles)
-              ? print('Navigating to profile of $name')
-              : Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => DetailScreen(
-                      userName: name,
-                      postContent: post,
-                      date: date,
-                      numOfLikes: numOfLikes,
-                      imageUrl: imageUrl,
-                      profileImageUrl: avatarImage ?? '',
-                    ), // DetailScreen
-                  ), // MaterialPageRoute
-                );
+          if (!atProfiles) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: name,
+                  postContent: post,
+                  date: date,
+                  numOfLikes: numOfLikes,
+                  imageUrl: imageUrl,
+                  profileImageUrl: avatarImage ?? '',
+                ), // DetailScreen
+              ), // MaterialPageRoute
+            );
+          }
         },
         child: Row(
           children: [
             CircleAvatar(
               radius: ScreenUtil().setSp(25),
-              backgroundImage: avatarImage != null
-                  ? NetworkImage(avatarImage!)
-                  : null,
-              child: avatarImage == null ? Icon(Icons.person) : null,
+              backgroundImage: avatarImage!.startsWith('assets/')
+                  ? AssetImage(avatarImage!)
+                  : NetworkImage(avatarImage!),
             ), // CircleAvatar
             SizedBox(width: ScreenUtil().setSp(10)),
             Column(
